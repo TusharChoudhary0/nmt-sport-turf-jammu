@@ -1,0 +1,662 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NMT SPORTS TURF | Online Booking</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --red:#b30000;
+ --black:#0a0a0a;
+ --gold:#d4af37;
+}
+
+body{
+ font-family:'Poppins',sans-serif;
+ margin:0;
+ background:
+ linear-gradient(rgba(0,0,0,.82),rgba(0,0,0,.82)),
+ url('https://images.unsplash.com/photo-1624526267942-ab0ff8a3e972?auto=format&fit=crop&w=1400&q=80');
+ background-size:cover;
+ background-attachment:fixed;
+ color:#fff;
+}
+
+header{
+ text-align:center;
+ padding:18px;
+ background:linear-gradient(45deg,var(--black),#1a0000);
+ border-bottom:3px solid var(--gold);
+}
+
+.logo{
+ width:90px;
+ border-radius:50%;
+ border:2px solid var(--gold);
+ cursor:pointer;
+}
+
+.header-link{
+ background:var(--red);
+ color:#fff;
+ padding:6px 12px;
+ border-radius:6px;
+ text-decoration:none;
+ border:1px solid var(--gold);
+ display:inline-block;
+ margin-top:6px;
+}
+
+.card{
+ background:linear-gradient(180deg,#fff,#fff8e6);
+ color:#222;
+ max-width:520px;
+ margin:20px auto 140px;
+ padding:20px;
+ border-radius:20px;
+ box-shadow:0 0 20px rgba(0,0,0,.5);
+ border-top:4px solid var(--red);
+}
+
+h3{
+ color:var(--red);
+ border-left:4px solid var(--gold);
+ padding-left:8px;
+}
+
+.group{ margin-bottom:12px; }
+label{ font-weight:600; }
+
+input,select{
+ width:100%;
+ padding:12px;
+ border-radius:8px;
+ border:1px solid #ccc;
+ box-sizing:border-box;
+}
+
+.btn{
+ width:100%;
+ padding:14px;
+ border-radius:10px;
+ border:none;
+ font-weight:700;
+ cursor:pointer;
+}
+
+.btn:disabled{
+ background:gray !important;
+ cursor:not-allowed !important;
+ color:#eee !important;
+ border-color:#777 !important;
+}
+
+.qr-box{
+ text-align:center;
+ background:#fff;
+ border-radius:14px;
+ border:2px solid var(--gold);
+ padding:10px;
+ margin-top:10px;
+}
+
+.owner{
+ display:none;
+ background:#fff0f0;
+ border:1px dashed var(--red);
+ padding:10px;
+ margin-top:10px;
+ border-radius:10px;
+}
+
+footer{
+ position:fixed;
+ bottom:0;
+ width:100%;
+ background:#000;
+ color:var(--gold);
+ text-align:center;
+ padding:6px;
+ border-top:2px solid var(--red);
+}
+footer a{ color:var(--gold); text-decoration:none; }
+
+.ownerStatusBox{
+ margin-top:10px;
+ padding:10px;
+ border-radius:10px;
+ background:#fff;
+ border:1px solid #ccc;
+ color:#333;
+ max-height:320px;
+ overflow:auto;
+}
+
+.small-note{
+ font-size:12px;
+ color:#444;
+ text-align:left;
+ margin-top:6px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <img src="logo.png" class="logo" onclick="ownerLogin()"
+    onerror="this.src='https://via.placeholder.com/90/000000/d4af37?text=NMT'">
+  <h2 style="color:#d4af37;margin:8px 0 0">NMT SPORTS TURF</h2>
+
+  <div style="font-size:14px;color:#ffd6d6">
+    Volleyball (Soon) | Badminton (Soon) | Pickle Ball (Soon)
+  </div>
+
+  <div style="font-size:13px;color:#ffd966">Weekdays ₹1000/hr • Weekends ₹1200/hr</div>
+
+  <a class="header-link" target="_blank"
+     href="https://maps.app.goo.gl/vWh7KNdgYyGfCoQU7?g_st=ic">Navigate to Turf 📍</a>
+</header>
+
+<div class="card">
+  <h3>Book Your Slot</h3>
+
+  <div class="group">
+    <label>Name</label>
+    <input id="name" placeholder="Enter your name">
+  </div>
+
+  <div class="group">
+    <label>Mobile</label>
+    <input id="mobile" placeholder="Enter mobile number" maxlength="10" inputmode="numeric">
+  </div>
+
+  <div class="group">
+    <label>Game</label>
+    <select id="game">
+      <option value="" selected>Select game</option>
+      <option value="Cricket">Cricket</option>
+      <option value="Football">Football</option>
+      <option value="Badminton" disabled>Badminton (Soon)</option>
+      <option value="Pickleball" disabled>Pickleball (Soon)</option>
+      <option value="Volleyball" disabled>Volleyball (Soon)</option>
+    </select>
+  </div>
+
+  <div class="group">
+    <label>Date</label>
+    <input type="date" id="date">
+  </div>
+
+  <div class="group">
+    <label>Time Slot</label>
+    <select id="slot"></select>
+  </div>
+
+  <div class="group">
+    <label>Hours</label>
+    <input type="number" id="hrs" value="1" min="1">
+  </div>
+
+  <h3 id="total">Total: ₹1000</h3>
+
+  <div class="qr-box">
+    <h4 style="color:#b30000;margin:6px 0">SCAN & PAY</h4>
+
+    <!-- ✅ SAME QR IMAGE -->
+    <img id="qrImg" src="qr.png" width="180"
+      style="padding:6px;border-radius:12px;border:3px solid #d4af37"
+      onerror="this.src='https://via.placeholder.com/200/000000/d4af37?text=QR'">
+
+    <!-- ✅ Dynamic UPI option (amount auto) -->
+    <button class="btn" id="upiBtn"
+      style="margin-top:10px;background:#0a0a0a;color:#fff;border:1px solid #d4af37">
+      PAY USING UPI APP (AMOUNT AUTO) ✅
+    </button>
+
+    <div style="margin-top:10px;text-align:left">
+      <label style="font-weight:600;color:#333">UPI Txn / UTR ID (12 digits only)</label>
+      <input id="utr"
+        placeholder="Enter 12-digit UTR"
+        inputmode="numeric"
+        pattern="[0-9]*"
+        maxlength="12"
+        style="margin-top:6px">
+      <div class="small-note">UTR must be exactly 12 digits (numbers only).</div>
+    </div>
+
+    <div style="margin-top:10px;text-align:left">
+      <label style="font-weight:600;color:#333">Paid Amount (must match Total)</label>
+      <input id="paidAmt"
+        placeholder="Enter amount you paid (e.g. 1000)"
+        inputmode="numeric"
+        pattern="[0-9]*"
+        style="margin-top:6px">
+      <div class="small-note">Paid amount must be same as Total shown above.</div>
+    </div>
+
+    <button class="btn" id="waBtn"
+      style="margin-top:10px;background:#000;color:#d4af37;border:1px solid #d4af37" disabled>
+      SEND PAYMENT DETAILS ON WHATSAPP 📲
+    </button>
+  </div>
+
+  <!-- OWNER PANEL (unchanged UI) -->
+  <div class="owner" id="ownerPanel">
+    <h4 style="color:#b30000;margin:6px 0">OWNER – MANAGE BOOKINGS</h4>
+
+    <div class="group">
+      <label>Date</label>
+      <input type="date" id="odate">
+    </div>
+
+    <div class="group">
+      <label>Slot</label>
+      <select id="oslot"></select>
+    </div>
+
+    <button class="btn" style="background:#b30000;color:#fff" id="pendingBtn">
+      Mark Pending ⏳
+    </button>
+
+    <button class="btn" style="background:#000;color:#d4af37;margin-top:8px" id="bookedBtn">
+      Mark Booked ✅
+    </button>
+
+    <button class="btn" style="background:#444;color:#fff;margin-top:8px" id="clearBtn">
+      Clear This Date ♻️
+    </button>
+
+    <div id="ownerStatus" class="ownerStatusBox"></div>
+  </div>
+
+</div>
+
+<footer>
+  📞 9596832200 | 6006883034<br>
+  <a target="_blank" href="https://maps.app.goo.gl/vWh7KNdgYyGfCoQU7?g_st=ic">📍 Get Direction</a>
+</footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import {
+  getFirestore, doc, collection, onSnapshot, getDocs, deleteDoc,
+  serverTimestamp, runTransaction, setDoc, getDoc
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+/* ✅ Firebase config */
+const firebaseConfig = {
+  apiKey: "AIzaSyBWahVYzsIzG5DXlqY7s2ayrDv_tquakmQ",
+  authDomain: "my-nmt-sports-turf.firebaseapp.com",
+  projectId: "my-nmt-sports-turf",
+  storageBucket: "my-nmt-sports-turf.firebasestorage.app",
+  messagingSenderId: "74177368317",
+  appId: "1:74177368317:web:2a41e391ced938e66a6e94",
+  measurementId: "G-886K494ZCD"
+};
+
+const app = initializeApp(firebaseConfig);
+const db  = getFirestore(app);
+
+/* ✅ Settings */
+const OWNER_PIN = "0202";
+const OWNER_WHATSAPP = "919596832200"; // no +, no spaces
+const BRAND_NAME = "NMT SPORTS TURF";
+
+/* ✅ Dynamic UPI option (YOUR UPI ID ADDED ✅) */
+const OWNER_UPI_ID = "srshivrajput-1@oksbi";
+const OWNER_UPI_NAME = "NMT Sports Turf";
+
+const slots=[
+ "06:00 AM - 07:00 AM","07:00 AM - 08:00 AM","08:00 AM - 09:00 AM",
+ "09:00 AM - 10:00 AM","10:00 AM - 11:00 AM","11:00 AM - 12:00 PM",
+ "12:00 PM - 01:00 PM","01:00 PM - 02:00 PM","02:00 PM - 03:00 PM",
+ "03:00 PM - 04:00 PM","04:00 PM - 05:00 PM","05:00 PM - 06:00 PM",
+ "06:00 PM - 07:00 PM","07:00 PM - 08:00 PM","08:00 PM - 09:00 PM",
+ "09:00 PM - 10:00 PM","10:00 PM - 11:00 PM","11:00 PM - 12:00 AM"
+];
+
+const $ = (id)=>document.getElementById(id);
+
+const nameEl = $("name");
+const mobileEl = $("mobile");
+const gameEl = $("game");
+const dateEl = $("date");
+const slotEl = $("slot");
+const hrsEl = $("hrs");
+const totalEl = $("total");
+const utrEl = $("utr");
+const paidAmtEl = $("paidAmt");
+const waBtn = $("waBtn");
+const upiBtn = $("upiBtn");
+
+const ownerPanel = $("ownerPanel");
+const odateEl = $("odate");
+const oslotEl = $("oslot");
+const ownerStatusEl = $("ownerStatus");
+const pendingBtn = $("pendingBtn");
+const bookedBtn = $("bookedBtn");
+const clearBtn = $("clearBtn");
+
+/* Populate owner slots */
+oslotEl.innerHTML = "";
+slots.forEach(s=>oslotEl.add(new Option(s,s)));
+
+function slotId(label){ return label.replace(/\s+/g,"_").replace(/[:]/g,"-"); }
+function isWeekend(dateStr){
+  const d = new Date(dateStr);
+  const day = d.getDay();
+  return day===0 || day===6;
+}
+function getTotalAmount(){
+  const h = +hrsEl.value || 1;
+  let rate = 1000;
+  if(dateEl.value && isWeekend(dateEl.value)) rate = 1200;
+  return (rate * h);
+}
+function updateTotal(){
+  totalEl.innerText = "Total: ₹" + getTotalAmount();
+  enableButtons();
+}
+
+/* ✅ strict enable logic: UTR(12 digits) + paid amount == total */
+function enableButtons(){
+  const utr = (utrEl.value || "").trim();
+  const paid = (paidAmtEl.value || "").trim();
+
+  const utrOk = /^\d{12}$/.test(utr); // exactly 12 digits
+  const totalAmt = String(getTotalAmount());
+  const paidOk = /^\d+$/.test(paid) && paid === totalAmt;
+
+  waBtn.disabled = !(utrOk && paidOk);
+}
+
+function dayRef(dateStr){ return doc(db, "bookings", dateStr); }
+function slotsCol(dateStr){ return collection(db, "bookings", dateStr, "slots"); }
+function oneSlot(dateStr, slotLabel){ return doc(db, "bookings", dateStr, "slots", slotId(slotLabel)); }
+
+function getWhatsAppUrl(toNumber, message){
+  return "https://wa.me/" + toNumber + "?text=" + encodeURIComponent(message);
+}
+
+function normalizeToWhatsAppNumber(india10digits){
+  return "91" + india10digits;
+}
+
+function buildPayloadOrAlert(){
+  const nm=nameEl.value.trim();
+  const mb=mobileEl.value.trim();
+  const gm=gameEl.value;
+  const d=dateEl.value;
+  const sl=slotEl.value;
+  const utr=utrEl.value.trim();
+  const hrs=+hrsEl.value||1;
+
+  const total = String(getTotalAmount());
+  const paid = (paidAmtEl.value || "").trim();
+
+  if(!nm) return alert("Enter name"), null;
+  if(!/^[0-9]{10}$/.test(mb)) return alert("Enter valid 10 digit mobile"), null;
+  if(!gm) return alert("Select game"), null;
+  if(!d || !sl) return alert("Select date & slot"), null;
+
+  if(!/^\d{12}$/.test(utr)) return alert("UTR must be exactly 12 digits"), null;
+  if(!/^\d+$/.test(paid) || paid !== total) return alert("Paid Amount must match Total"), null;
+
+  return { name:nm, mobile:mb, game:gm, date:d, slot:sl, hrs:hrs, total:total, utr:utr };
+}
+
+/* ✅ Dynamic UPI deep link (amount auto) */
+function buildUpiLinkOrAlert(){
+  const d = dateEl.value;
+  const sl = slotEl.value;
+  if(!d || !sl){ alert("Select date & slot first"); return null; }
+
+  const amt = String(getTotalAmount());
+  const note = `NMT ${d} ${sl}`; // short remark
+
+  return `upi://pay?pa=${encodeURIComponent(OWNER_UPI_ID)}`
+    + `&pn=${encodeURIComponent(OWNER_UPI_NAME)}`
+    + `&am=${encodeURIComponent(amt)}`
+    + `&cu=INR`
+    + `&tn=${encodeURIComponent(note)}`;
+}
+
+upiBtn.addEventListener("click", ()=>{
+  const link = buildUpiLinkOrAlert();
+  if(!link) return;
+  window.location.href = link; // opens UPI app on mobile
+});
+
+/* ✅ FIXED WhatsApp open: open immediately, then save pending */
+async function clientSendWhatsAppAndLock(){
+  const payload = buildPayloadOrAlert();
+  if(!payload) return;
+
+  const msg =
+`${BRAND_NAME} - PAYMENT DONE ✅
+Name: ${payload.name}
+Mobile: ${payload.mobile}
+Game: ${payload.game}
+Date: ${payload.date}
+Slot: ${payload.slot}
+Hours: ${payload.hrs}
+Total: ₹${payload.total}
+UTR/Txn ID: ${payload.utr}
+
+Owner: Please verify and mark BOOKED in Owner Panel.`;
+
+  const waUrl = getWhatsAppUrl(OWNER_WHATSAPP, msg);
+
+  // open WhatsApp immediately (avoid popup-block)
+  const waWin = window.open("about:blank", "_blank");
+  if(!waWin){
+    window.location.href = waUrl;
+    return;
+  }
+  waWin.location.href = waUrl;
+
+  // lock slot as pending
+  const ref = oneSlot(payload.date, payload.slot);
+
+  try{
+    await runTransaction(db, async(tx)=>{
+      const snap=await tx.get(ref);
+      if(snap.exists()){
+        const st=(snap.data().status || "available");
+        if(st==="booked")  throw new Error("Already booked");
+        if(st==="pending") throw new Error("Already pending");
+      }
+
+      tx.set(ref, {
+        slotLabel: payload.slot,
+        status: "pending",
+        name: payload.name,
+        mobile: payload.mobile,
+        game: payload.game,
+        hrs: payload.hrs,
+        total: payload.total,
+        utr: payload.utr,
+        requestedAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      }, { merge:true });
+
+      tx.set(dayRef(payload.date), { updatedAt: serverTimestamp() }, { merge:true });
+    });
+
+    // reset fields
+    utrEl.value = "";
+    paidAmtEl.value = "";
+    enableButtons();
+  }catch(e){
+    alert(e.message || "Failed");
+  }
+}
+
+/* Realtime */
+let unsubClient=null, unsubOwner=null;
+function stop(unsub){ if(typeof unsub==="function") unsub(); }
+
+function renderClient(statusMap){
+  slotEl.innerHTML = "";
+  slots.forEach(label=>{
+    const st = statusMap.get(label) || "available";
+    const text =
+      st==="booked"  ? `${label} ❌ BOOKED` :
+      st==="pending" ? `${label} ⏳ PENDING` :
+                      `${label} ✅ AVAILABLE`;
+
+    const opt = new Option(text, label);
+    opt.disabled = (st==="booked" || st==="pending");
+    slotEl.add(opt);
+  });
+
+  utrEl.value="";
+  paidAmtEl.value="";
+  enableButtons();
+}
+
+function listenClient(dateStr){
+  stop(unsubClient);
+
+  if(!dateStr){
+    slotEl.innerHTML="";
+    slots.forEach(s=>slotEl.add(new Option(`${s} ✅ AVAILABLE`, s)));
+    return;
+  }
+
+  setDoc(dayRef(dateStr), { updatedAt: serverTimestamp() }, { merge:true });
+
+  unsubClient = onSnapshot(slotsCol(dateStr), (snap)=>{
+    const map=new Map();
+    snap.forEach(d=>{
+      const data=d.data()||{};
+      if(data.slotLabel && slots.includes(data.slotLabel)){
+        map.set(data.slotLabel, data.status || "available");
+      }
+    });
+    renderClient(map);
+  });
+}
+
+function renderOwner(dateStr, statusMap){
+  ownerStatusEl.innerHTML =
+    `<div style="color:#b30000;font-weight:700;margin-bottom:8px">Slots for: ${dateStr}</div>` +
+    slots.map(label=>{
+      const st = statusMap.get(label) || "available";
+      if(st==="booked")  return `❌ <b>${label}</b> <span style="color:#b30000">(BOOKED)</span>`;
+      if(st==="pending") return `⏳ <b>${label}</b> <span style="color:#c47f00">(PENDING)</span>`;
+      return `✅ <b>${label}</b> <span style="color:#1f7a1f">(AVAILABLE)</span>`;
+    }).join("<br>");
+}
+
+function listenOwner(dateStr){
+  stop(unsubOwner);
+
+  if(!dateStr){
+    ownerStatusEl.innerHTML = `<div style="color:#333">Select a date to view slot status.</div>`;
+    return;
+  }
+
+  setDoc(dayRef(dateStr), { updatedAt: serverTimestamp() }, { merge:true });
+
+  unsubOwner = onSnapshot(slotsCol(dateStr), (snap)=>{
+    const map=new Map();
+    snap.forEach(d=>{
+      const data=d.data()||{};
+      if(data.slotLabel && slots.includes(data.slotLabel)){
+        map.set(data.slotLabel, data.status || "available");
+      }
+    });
+    renderOwner(dateStr, map);
+  });
+}
+
+/* Owner actions (UI unchanged) */
+async function ownerSetStatus(newStatus){
+  const d=odateEl.value;
+  const sl=oslotEl.value;
+  if(!d) return alert("Owner: select date first");
+  if(!sl) return alert("Owner: select slot");
+
+  const ref=oneSlot(d, sl);
+
+  try{
+    await runTransaction(db, async(tx)=>{
+      const snap=await tx.get(ref);
+      if(snap.exists()){
+        const st=snap.data().status || "available";
+        if(st==="booked" && newStatus==="pending") throw new Error("Already booked");
+      }
+      tx.set(ref, {
+        slotLabel: sl,
+        status: newStatus,
+        updatedAt: serverTimestamp()
+      }, { merge:true });
+
+      tx.set(dayRef(d), { updatedAt: serverTimestamp() }, { merge:true });
+    });
+  }catch(e){
+    alert(e.message || "Failed");
+  }
+}
+
+/* Clear date */
+async function clearDate(){
+  const d=odateEl.value;
+  if(!d) return alert("Owner: select date first");
+  const ok=confirm("Clear ALL data for " + d + " ?");
+  if(!ok) return;
+
+  try{
+    const snap=await getDocs(slotsCol(d));
+    const del=[];
+    snap.forEach(s=>del.push(deleteDoc(s.ref)));
+    await Promise.all(del);
+    await setDoc(dayRef(d), { clearedAt: serverTimestamp(), updatedAt: serverTimestamp() }, { merge:true });
+    alert("Cleared!");
+  }catch(e){
+    alert("Could not clear (check rules/internet)");
+  }
+}
+
+/* Owner Login */
+window.ownerLogin = function(){
+  const p=prompt("Enter Owner PIN");
+  if(p===OWNER_PIN){
+    ownerPanel.style.display="block";
+    listenOwner(odateEl.value);
+  }else{
+    alert("Wrong PIN");
+  }
+};
+
+/* Events */
+dateEl.addEventListener("change", ()=>{ updateTotal(); listenClient(dateEl.value); });
+hrsEl.addEventListener("input", updateTotal);
+hrsEl.addEventListener("change", updateTotal);
+
+utrEl.addEventListener("input", enableButtons);
+paidAmtEl.addEventListener("input", enableButtons);
+
+waBtn.addEventListener("click", clientSendWhatsAppAndLock);
+
+odateEl.addEventListener("change", ()=> listenOwner(odateEl.value));
+pendingBtn.addEventListener("click", ()=> ownerSetStatus("pending"));
+bookedBtn.addEventListener("click", ()=> ownerSetStatus("booked"));
+clearBtn.addEventListener("click", clearDate);
+
+/* Init */
+slotEl.innerHTML="";
+slots.forEach(s=>slotEl.add(new Option(`${s} ✅ AVAILABLE`, s)));
+updateTotal();
+enableButtons();
+</script>
+
+</body>
+</html>
+```
